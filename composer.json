@@ -1,0 +1,23 @@
+{
+  "name": "coursework/reputation-service",
+  "description": "Player reputation tracking service for multiplayer projects",
+  "type": "project",
+  "require": {
+    "php": "^8.3",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "dump-autoload": "composer dump-autoload"
+  }
+}
