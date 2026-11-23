@@ -7,6 +7,7 @@ services:
     working_dir: /var/www/html
     volumes:
       - ./:/var/www/html
+      - vendor_data:/var/www/html/vendor
     env_file:
       - .env
     depends_on:
@@ -43,7 +44,7 @@ services:
       - mysql_data:/var/lib/mysql
       - ./database/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${DB_ROOT_PASSWORD:-rootsecret}"]
+      test: [ "CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${DB_ROOT_PASSWORD:-rootsecret}" ]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -56,3 +57,4 @@ networks:
 
 volumes:
   mysql_data:
+  vendor_data:

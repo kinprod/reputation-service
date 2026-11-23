@@ -7,8 +7,12 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
-COPY composer.json composer.lock* ./
-RUN composer install --no-interaction --prefer-dist --no-scripts || true
+COPY composer.json ./
+
+RUN composer install \
+    --no-interaction \
+    --prefer-dist \
+    --no-scripts
 
 COPY . .
 
@@ -16,4 +20,5 @@ RUN mkdir -p var/cache var/log \
     && chown -R www-data:www-data var
 
 EXPOSE 9000
+
 CMD ["php-fpm"]
