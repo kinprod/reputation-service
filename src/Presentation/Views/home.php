@@ -9,7 +9,33 @@
 <body>
     <main class="container">
         <h1>Сервис учёта репутации игроков</h1>
-        <p>Базовая инфраструктура проекта успешно запущена.</p>
+
+        <?php if ($username !== null): ?>
+            <p>
+                Вы вошли как
+                <strong>
+                    <?= htmlspecialchars($username, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
+                </strong>
+            </p>
+
+            <form method="post" action="/logout">
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
+                >
+
+                <button type="submit">Выйти</button>
+            </form>
+        <?php else: ?>
+            <p>Войдите в аккаунт или зарегистрируйтесь.</p>
+
+            <p>
+                <a href="/login">Войти</a>
+                |
+                <a href="/register">Зарегистрироваться</a>
+            </p>
+        <?php endif; ?>
     </main>
 </body>
 </html>
