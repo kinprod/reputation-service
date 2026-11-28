@@ -12,8 +12,7 @@ final class PlayerProfileController
 {
     public function __construct(
         private readonly PDO $connection
-    ) {
-    }
+    ) {}
 
     public function showCreate(): void
     {
@@ -218,6 +217,30 @@ final class PlayerProfileController
 
             return;
         }
+
+        $reviewsStatement = $this->connection->prepare(
+            'SELECT
+        r.id,
+        r.author_id,
+        r.rating,
+        r.comment,
+        r.created_at,
+        r.updated_at,
+        u.username AS author_username
+        FROM reviews r
+        INNER JOIN users u ON u.id = r.author_id
+        WHERE r.player_profile_id = :profile_id
+        AND r.is_hidden = FALSE
+        AND r.deleted_at IS NULL
+        ORDER BY r.created_at DESC, r.id DESC'
+        );
+
+        $reviewsStatement->execute([
+            'profile_id' => $profileId,
+        ]);
+
+        $reviews = $reviewsStatement->fetchAll();
+        $currentUserId = $_SESSION['user_id'] ?? null;
 
         require dirname(__DIR__, 2) . '/Views/profiles/show.php';
     }
