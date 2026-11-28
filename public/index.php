@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Infrastructure\Persistence\Database\PdoFactory;
 use App\Presentation\Http\Controller\AuthController;
 use App\Presentation\Http\Router;
+use App\Presentation\Http\Controller\ProjectController;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -52,6 +53,26 @@ $router->post('/login', static function (): void {
 $router->post('/logout', static function (): void {
     $controller = new AuthController(PdoFactory::create());
     $controller->logout();
+});
+
+$router->get('/projects', static function (): void {
+    $controller = new ProjectController(PdoFactory::create());
+    $controller->index();
+});
+
+$router->get('/project', static function (): void {
+    $controller = new ProjectController(PdoFactory::create());
+    $controller->show();
+});
+
+$router->get('/admin/projects/create', static function (): void {
+    $controller = new ProjectController(PdoFactory::create());
+    $controller->showCreate();
+});
+
+$router->post('/admin/projects/create', static function (): void {
+    $controller = new ProjectController(PdoFactory::create());
+    $controller->create();
 });
 
 $router->dispatch(

@@ -1,6 +1,7 @@
 FROM php:8.3-fpm-alpine
 
-RUN docker-php-ext-install pdo_mysql \
+RUN apk add --no-cache oniguruma-dev \
+    && docker-php-ext-install pdo_mysql mbstring \
     && docker-php-ext-enable opcache
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer

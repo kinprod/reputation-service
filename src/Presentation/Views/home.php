@@ -36,6 +36,10 @@
                 <a href="/register">Зарегистрироваться</a>
             </p>
         <?php endif; ?>
+
+        <p>
+            <a href="/projects">Игровые проекты</a>
+        </p>
     </main>
 </body>
 </html>
