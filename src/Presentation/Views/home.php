@@ -9,6 +9,9 @@
 <body>
     <main class="container">
         <h1>Сервис учёта репутации игроков</h1>
+        <?php if (($_SESSION['role'] ?? null) === 'ADMIN'): ?>
+            <p><a href="/admin/moderation">Модерация</a></p>
+        <?php endif; ?>
 
         <?php if ($username !== null): ?>
             <p>

@@ -7,6 +7,8 @@ use App\Presentation\Http\Controller\AuthController;
 use App\Presentation\Http\Router;
 use App\Presentation\Http\Controller\ProjectController;
 use App\Presentation\Http\Controller\PlayerProfileController;
+use App\Presentation\Http\Controller\ReviewController;
+use App\Presentation\Http\Controller\ModerationController;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -89,6 +91,46 @@ $router->post('/profiles/create', static function (): void {
 $router->get('/profile', static function (): void {
     $controller = new PlayerProfileController(PdoFactory::create());
     $controller->show();
+});
+
+$router->get('/reviews/create', static function (): void {
+    $controller = new ReviewController(PdoFactory::create());
+    $controller->showCreate();
+});
+
+$router->post('/reviews/create', static function (): void {
+    $controller = new ReviewController(PdoFactory::create());
+    $controller->create();
+});
+
+$router->get('/reviews/edit', static function (): void {
+    $controller = new ReviewController(PdoFactory::create());
+    $controller->showEdit();
+});
+
+$router->post('/reviews/edit', static function (): void {
+    $controller = new ReviewController(PdoFactory::create());
+    $controller->update();
+});
+
+$router->post('/reports/create', static function (): void {
+    $controller = new ModerationController(PdoFactory::create());
+    $controller->report();
+});
+
+$router->get('/admin/moderation', static function (): void {
+    $controller = new ModerationController(PdoFactory::create());
+    $controller->index();
+});
+
+$router->post('/admin/reports/handle', static function (): void {
+    $controller = new ModerationController(PdoFactory::create());
+    $controller->handleReport();
+});
+
+$router->post('/admin/reviews/moderate', static function (): void {
+    $controller = new ModerationController(PdoFactory::create());
+    $controller->moderate();
 });
 
 $router->dispatch(
