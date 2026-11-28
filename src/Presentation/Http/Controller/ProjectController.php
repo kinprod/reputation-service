@@ -11,8 +11,7 @@ final class ProjectController
 {
     public function __construct(
         private readonly PDO $connection
-    ) {
-    }
+    ) {}
 
     public function index(): void
     {
@@ -58,6 +57,26 @@ final class ProjectController
 
             return;
         }
+
+        $profilesStatement = $this->connection->prepare(
+            'SELECT
+        pp.id,
+        pp.nickname,
+        ra.score
+     FROM player_profiles pp
+     INNER JOIN reputation_accounts ra
+        ON ra.player_profile_id = pp.id
+     WHERE pp.project_id = :project_id
+       AND pp.deleted_at IS NULL
+     ORDER BY pp.nickname ASC, pp.id ASC'
+        );
+
+        $profilesStatement->execute([
+            'project_id' => $project['id'],
+        ]);
+
+        $profiles = $profilesStatement->fetchAll();
+        $isAuthenticated = isset($_SESSION['user_id']);
 
         require dirname(__DIR__, 2) . '/Views/projects/show.php';
     }

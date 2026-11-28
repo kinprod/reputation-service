@@ -6,6 +6,7 @@ use App\Infrastructure\Persistence\Database\PdoFactory;
 use App\Presentation\Http\Controller\AuthController;
 use App\Presentation\Http\Router;
 use App\Presentation\Http\Controller\ProjectController;
+use App\Presentation\Http\Controller\PlayerProfileController;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -73,6 +74,21 @@ $router->get('/admin/projects/create', static function (): void {
 $router->post('/admin/projects/create', static function (): void {
     $controller = new ProjectController(PdoFactory::create());
     $controller->create();
+});
+
+$router->get('/profiles/create', static function (): void {
+    $controller = new PlayerProfileController(PdoFactory::create());
+    $controller->showCreate();
+});
+
+$router->post('/profiles/create', static function (): void {
+    $controller = new PlayerProfileController(PdoFactory::create());
+    $controller->create();
+});
+
+$router->get('/profile', static function (): void {
+    $controller = new PlayerProfileController(PdoFactory::create());
+    $controller->show();
 });
 
 $router->dispatch(
