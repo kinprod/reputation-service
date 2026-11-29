@@ -9,6 +9,7 @@ use App\Presentation\Http\Controller\ProjectController;
 use App\Presentation\Http\Controller\PlayerProfileController;
 use App\Presentation\Http\Controller\ReviewController;
 use App\Presentation\Http\Controller\ModerationController;
+use App\Presentation\Http\Controller\ReputationViewController;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -131,6 +132,16 @@ $router->post('/admin/reports/handle', static function (): void {
 $router->post('/admin/reviews/moderate', static function (): void {
     $controller = new ModerationController(PdoFactory::create());
     $controller->moderate();
+});
+
+$router->get('/ranking', static function (): void {
+    $controller = new ReputationViewController(PdoFactory::create());
+    $controller->ranking();
+});
+
+$router->get('/reputation/history', static function (): void {
+    $controller = new ReputationViewController(PdoFactory::create());
+    $controller->history();
 });
 
 $router->dispatch(

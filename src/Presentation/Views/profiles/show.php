@@ -125,7 +125,9 @@
                             </p>
                         <?php endif; ?>
                         <?php if (is_int($currentUserId)): ?>
-                            <?php if (!isset($_SESSION['csrf_token'])) { $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); } ?>
+                            <?php if (!isset($_SESSION['csrf_token'])) {
+                                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+                            } ?>
                             <details>
                                 <summary>Пожаловаться</summary>
                                 <form method="post" action="/reports/create">
@@ -152,6 +154,12 @@
 
         <p>
             <a href="/projects">Все игровые проекты</a>
+        </p>
+
+        <p>
+            <a href="/reputation/history?id=<?= (int) $profile['id'] ?>">
+                История репутации
+            </a>
         </p>
     </main>
 </body>

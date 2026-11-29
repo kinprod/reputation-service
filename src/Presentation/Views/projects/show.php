@@ -40,6 +40,12 @@
             <a href="/projects">К списку проектов</a>
         </p>
 
+        <p>
+            <a href="/ranking?slug=<?= rawurlencode($project['slug']) ?>">
+                Посмотреть рейтинг игроков
+            </a>
+        </p>
+
         <h2>Игроки</h2>
 
         <?php if ($isAuthenticated): ?>
