@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
+    <?php require dirname(__DIR__) . '/partials/header.php'; ?>
     <main class="container">
         <h1>Регистрация</h1>
 
@@ -95,5 +96,6 @@
             <a href="/">На главную</a>
         </p>
     </main>
+    <?php require dirname(__DIR__) . '/partials/footer.php'; ?>
 </body>
 </html>

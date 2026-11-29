@@ -3,46 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Сервис репутации игроков</title>
-    <link rel="stylesheet" href="/assets/css/main.css">
+    <title>Репутация игроков</title>
+    <link rel="stylesheet" href="/assets/css/main.css?v=3">
 </head>
 <body>
-    <main class="container">
-        <h1>Сервис учёта репутации игроков</h1>
-        <?php if (($_SESSION['role'] ?? null) === 'ADMIN'): ?>
-            <p><a href="/admin/moderation">Модерация</a></p>
-        <?php endif; ?>
+    <?php require __DIR__ . '/partials/header.php'; ?>
 
-        <?php if ($username !== null): ?>
+    <main class="container">
+        <h1>Сервис репутации игроков</h1>
+
+        <p>
+            Здесь можно создать игровой профиль, просмотреть репутацию
+            игроков и оставить отзыв.
+        </p>
+
+        <?php if (isset($_SESSION['user_id'])): ?>
             <p>
                 Вы вошли как
                 <strong>
-                    <?= htmlspecialchars($username, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
-                </strong>
+                    <?= htmlspecialchars(
+                        (string) ($_SESSION['username'] ?? ''),
+                        ENT_QUOTES | ENT_SUBSTITUTE,
+                        'UTF-8'
+                    ) ?>
+                </strong>.
             </p>
-
-            <form method="post" action="/logout">
-                <input
-                    type="hidden"
-                    name="csrf_token"
-                    value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
-                >
-
-                <button type="submit">Выйти</button>
-            </form>
         <?php else: ?>
-            <p>Войдите в аккаунт или зарегистрируйтесь.</p>
-
             <p>
-                <a href="/login">Войти</a>
-                |
-                <a href="/register">Зарегистрироваться</a>
+                Для создания игрового профиля и отправки отзывов
+                необходимо войти в аккаунт.
             </p>
         <?php endif; ?>
 
         <p>
-            <a href="/projects">Игровые проекты</a>
+            <a href="/projects">Перейти к игровым проектам</a>
         </p>
+
+        <?php if (!isset($_SESSION['user_id'])): ?>
+            <p>
+                <a href="/login">Войти</a>
+                или
+                <a href="/register">зарегистрироваться</a>.
+            </p>
+        <?php endif; ?>
     </main>
+
+    <?php require __DIR__ . '/partials/footer.php'; ?>
 </body>
 </html>

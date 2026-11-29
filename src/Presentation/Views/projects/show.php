@@ -15,6 +15,7 @@
 </head>
 
 <body>
+    <?php require dirname(__DIR__) . '/partials/header.php'; ?>
     <main class="container">
         <h1>
             <?= htmlspecialchars(
@@ -80,6 +81,7 @@
             </ul>
         <?php endif; ?>
     </main>
+    <?php require dirname(__DIR__) . '/partials/footer.php'; ?>
 </body>
 
 </html>
