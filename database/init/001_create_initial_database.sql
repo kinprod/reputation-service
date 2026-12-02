@@ -129,12 +129,10 @@ CREATE TABLE review_events (
  INDEX idx_events_review_created (review_id,created_at,id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---- admin@admin.admin
---- password
 INSERT INTO users (username, email, password_hash, role)
 VALUES (
-    'admin',
+    'base_admin',
     'admin@admin.admin',
-    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.', 
+    '$2y$10$V8JB6VnyxvtsLtx0SNjL9eD50ReNkgl8eNAwfRgWau3q1iA33OCJ6', 
     'ADMIN'
 );
